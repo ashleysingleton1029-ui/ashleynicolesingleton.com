@@ -148,33 +148,63 @@ body:not(.is-loading) .preloader { pointer-events: none; }
 }
 
 /* =========================================================================
-   CUSTOM CURSOR (desktop / fine pointer only)
+   CUSTOM CURSOR — cinematic camera viewfinder (desktop / fine pointer only)
    ========================================================================= */
 .cursor {
   position: fixed; top: 0; left: 0; z-index: var(--z-cursor);
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--gold); pointer-events: none;
+  width: 22px; height: 22px;
+  pointer-events: none; display: none;
   transform: translate(-50%, -50%);
-  mix-blend-mode: difference;
-  display: none;
+  transition: width 0.34s var(--ease), height 0.34s var(--ease);
+}
+/* precise center dot — the focus point when idle */
+.cursor__dot {
+  position: absolute; top: 50%; left: 50%; width: 5px; height: 5px;
+  margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 7px rgba(198, 161, 91, 0.85);
+  transition: transform 0.3s var(--ease);
+}
+/* four focus-frame brackets forming the viewfinder corners */
+.cursor__corner {
+  position: absolute; width: 8px; height: 8px;
+  border: 1.6px solid var(--gold);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.45));
+  transition: width 0.34s var(--ease), height 0.34s var(--ease), border-width 0.34s var(--ease);
+}
+.cursor__corner--tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.cursor__corner--tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.cursor__corner--bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.cursor__corner--br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+/* live REC indicator — only in the viewfinder (media) state */
+.cursor__rec {
+  position: absolute; top: 13px; left: 13px; width: 7px; height: 7px;
+  border-radius: 50%; background: #e5433b; box-shadow: 0 0 8px rgba(229, 67, 59, 0.9);
+  opacity: 0; transition: opacity 0.3s var(--ease);
 }
 .cursor__label {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
-  letter-spacing: 0.1em; color: var(--ink); white-space: nowrap; opacity: 0;
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.24em; color: var(--paper); white-space: nowrap;
+  opacity: 0; transition: opacity 0.25s var(--ease);
+  text-shadow: 0 1px 7px rgba(0, 0, 0, 0.75);
 }
-.cursor.is-hover { width: 64px; height: 64px; background: var(--paper); mix-blend-mode: difference; }
-.cursor.is-media {
-  width: 66px; height: 66px; mix-blend-mode: normal;
-  background: rgba(11,11,11,0.22);
-  border: 1px solid rgba(244,242,236,0.6);
-  backdrop-filter: blur(6px) saturate(120%);
-  -webkit-backdrop-filter: blur(6px) saturate(120%);
-}
-.cursor.is-media .cursor__label { opacity: 1; color: var(--paper); text-shadow: 0 1px 6px rgba(0,0,0,0.55); }
+/* HOVER (links/buttons) — "pull focus": frame tightens larger, dot recedes */
+.cursor.is-hover { width: 48px; height: 48px; }
+.cursor.is-hover .cursor__corner { width: 11px; height: 11px; }
+.cursor.is-hover .cursor__dot { transform: scale(0); }
+/* MEDIA (view) — the viewfinder opens: big frame, REC pulse, label */
+.cursor.is-media { width: 96px; height: 96px; }
+.cursor.is-media .cursor__corner { width: 17px; height: 17px; }
+.cursor.is-media .cursor__dot { transform: scale(0); }
+.cursor.is-media .cursor__label { opacity: 1; }
+.cursor.is-media .cursor__rec { opacity: 1; animation: recPulse 1.15s ease-in-out infinite; }
+@keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 @media (hover: hover) and (pointer: fine) {
   .cursor { display: block; }
   body.cursor-on * { cursor: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor.is-media .cursor__rec { animation: none; }
 }
 
 /* =========================================================================
