@@ -566,6 +566,15 @@ body:not(.is-loading) .preloader { pointer-events: none; }
   }
 }
 
+/* Handwritten note now fills the left column, centered beside the portrait */
+.bigtype__type { display: grid; place-items: center; padding: clamp(30px, 7vw, 64px) clamp(22px, 5vw, 56px); }
+.bigtype__type .letter { width: 100%; max-width: 540px; margin: 0; }
+.bigtype__type .letter__hand { opacity: 0.96; }
+@media (min-width: 768px) {
+  .bigtype__type { padding: clamp(44px, 6vw, 104px) clamp(34px, 5vw, 86px); }
+  .bigtype__type .letter { max-width: 600px; }
+}
+
 /* =========================================================================
    GALLERY — portal strip (home) + photo grid (gallery pages)
    ========================================================================= */
