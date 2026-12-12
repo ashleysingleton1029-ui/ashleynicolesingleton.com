@@ -148,63 +148,55 @@ body:not(.is-loading) .preloader { pointer-events: none; }
 }
 
 /* =========================================================================
-   CUSTOM CURSOR — cinematic camera viewfinder (desktop / fine pointer only)
+   CUSTOM CURSOR — editorial hairline ring (desktop / fine pointer only)
    ========================================================================= */
 .cursor {
   position: fixed; top: 0; left: 0; z-index: var(--z-cursor);
-  width: 22px; height: 22px;
+  width: 30px; height: 30px;
   pointer-events: none; display: none;
   transform: translate(-50%, -50%);
-  transition: width 0.34s var(--ease), height 0.34s var(--ease);
+  transition: width 0.5s var(--ease), height 0.5s var(--ease);
 }
-/* precise center dot — the focus point when idle */
+/* delicate hairline ring */
+.cursor__ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(198, 161, 91, 0.7);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+  transition: border-color 0.45s var(--ease), background 0.45s var(--ease),
+    backdrop-filter 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+/* refined center point */
 .cursor__dot {
   position: absolute; top: 50%; left: 50%; width: 5px; height: 5px;
   margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--gold);
-  box-shadow: 0 0 7px rgba(198, 161, 91, 0.85);
-  transition: transform 0.3s var(--ease);
-}
-/* four focus-frame brackets forming the viewfinder corners */
-.cursor__corner {
-  position: absolute; width: 8px; height: 8px;
-  border: 1.6px solid var(--gold);
-  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.45));
-  transition: width 0.34s var(--ease), height 0.34s var(--ease), border-width 0.34s var(--ease);
-}
-.cursor__corner--tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-.cursor__corner--tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-.cursor__corner--bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-.cursor__corner--br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-/* live REC indicator — only in the viewfinder (media) state */
-.cursor__rec {
-  position: absolute; top: 13px; left: 13px; width: 7px; height: 7px;
-  border-radius: 50%; background: #e5433b; box-shadow: 0 0 8px rgba(229, 67, 59, 0.9);
-  opacity: 0; transition: opacity 0.3s var(--ease);
+  box-shadow: 0 0 8px rgba(198, 161, 91, 0.7);
+  transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
 }
 .cursor__label {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
-  letter-spacing: 0.24em; color: var(--paper); white-space: nowrap;
-  opacity: 0; transition: opacity 0.25s var(--ease);
-  text-shadow: 0 1px 7px rgba(0, 0, 0, 0.75);
+  letter-spacing: 0.34em; color: var(--paper); white-space: nowrap;
+  opacity: 0; padding-left: 0.34em; transition: opacity 0.3s var(--ease);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
 }
-/* HOVER (links/buttons) — "pull focus": frame tightens larger, dot recedes */
-.cursor.is-hover { width: 48px; height: 48px; }
-.cursor.is-hover .cursor__corner { width: 11px; height: 11px; }
-.cursor.is-hover .cursor__dot { transform: scale(0); }
-/* MEDIA (view) — the viewfinder opens: big frame, REC pulse, label */
-.cursor.is-media { width: 96px; height: 96px; }
-.cursor.is-media .cursor__corner { width: 17px; height: 17px; }
+/* HOVER (links/buttons) — the ring blooms open, the point recedes */
+.cursor.is-hover { width: 58px; height: 58px; }
+.cursor.is-hover .cursor__ring { border-color: rgba(198, 161, 91, 0.9); }
+.cursor.is-hover .cursor__dot { transform: scale(0.35); opacity: 0.5; }
+/* MEDIA (view) — a soft frosted lens with an editorial label */
+.cursor.is-media { width: 108px; height: 108px; }
+.cursor.is-media .cursor__ring {
+  border-color: rgba(244, 242, 236, 0.5);
+  background: rgba(18, 16, 14, 0.14);
+  backdrop-filter: blur(3px) saturate(115%);
+  -webkit-backdrop-filter: blur(3px) saturate(115%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+}
 .cursor.is-media .cursor__dot { transform: scale(0); }
 .cursor.is-media .cursor__label { opacity: 1; }
-.cursor.is-media .cursor__rec { opacity: 1; animation: recPulse 1.15s ease-in-out infinite; }
-@keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 @media (hover: hover) and (pointer: fine) {
   .cursor { display: block; }
   body.cursor-on * { cursor: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cursor.is-media .cursor__rec { animation: none; }
 }
 
 /* =========================================================================
