@@ -18,7 +18,7 @@
   --muted-dark: rgba(244, 242, 236, 0.55);
 
   /* Type */
-  --font-display: "Raleway", "Arial Narrow", Arial, sans-serif;
+  --font-display: "Instrument Sans", "Arial Narrow", Arial, sans-serif;
   --font-body:    "Outfit", system-ui, -apple-system, sans-serif;
   --font-mono:    "Urbanist", ui-sans-serif, system-ui, sans-serif;
   --font-crt:     "VT323", "Urbanist", ui-monospace, monospace;
