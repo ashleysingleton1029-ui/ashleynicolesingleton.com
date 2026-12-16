@@ -18,10 +18,10 @@
   --muted-dark: rgba(244, 242, 236, 0.55);
 
   /* Type */
-  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
-  --font-body:    "Inter", system-ui, sans-serif;
-  --font-mono:    "Space Mono", ui-monospace, monospace;
-  --font-crt:     "VT323", "Space Mono", ui-monospace, monospace;
+  --font-display: "Instrument Sans", "Arial Narrow", Arial, sans-serif;
+  --font-body:    "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono:    "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --font-crt:     "VT323", "Urbanist", ui-monospace, monospace;
 
   /* Rhythm (density: standard) */
   --space-xs: 8px;
@@ -148,34 +148,49 @@ body:not(.is-loading) .preloader { pointer-events: none; }
 }
 
 /* =========================================================================
-   CUSTOM CURSOR (desktop / fine pointer only)
+   CUSTOM CURSOR — small turning diamond (desktop / fine pointer only)
    ========================================================================= */
 .cursor {
   position: fixed; top: 0; left: 0; z-index: var(--z-cursor);
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--gold); pointer-events: none;
+  width: 14px; height: 14px;
+  pointer-events: none; display: none;
   transform: translate(-50%, -50%);
-  mix-blend-mode: difference;
-  display: none;
+  transition: width 0.5s var(--ease), height 0.5s var(--ease);
 }
+/* a slowly turning gold diamond outline */
+.cursor__dm {
+  position: absolute; inset: 0;
+  border: 1.3px solid var(--gold);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+  transform: rotate(45deg);
+  animation: cursorSpin 10s linear infinite;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease),
+    backdrop-filter 0.4s var(--ease);
+}
+@keyframes cursorSpin { from { transform: rotate(45deg); } to { transform: rotate(405deg); } }
 .cursor__label {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
-  letter-spacing: 0.1em; color: var(--ink); white-space: nowrap; opacity: 0;
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.3em; color: var(--paper); white-space: nowrap;
+  opacity: 0; padding-left: 0.3em; transition: opacity 0.3s var(--ease);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
 }
-.cursor.is-hover { width: 64px; height: 64px; background: var(--paper); mix-blend-mode: difference; }
-.cursor.is-media {
-  width: 66px; height: 66px; mix-blend-mode: normal;
-  background: rgba(11,11,11,0.22);
-  border: 1px solid rgba(244,242,236,0.6);
-  backdrop-filter: blur(6px) saturate(120%);
-  -webkit-backdrop-filter: blur(6px) saturate(120%);
+/* HOVER (links/buttons) — the gem opens a little */
+.cursor.is-hover { width: 30px; height: 30px; }
+/* MEDIA (view) — opens to a soft frosted frame with a label */
+.cursor.is-media { width: 72px; height: 72px; }
+.cursor.is-media .cursor__dm {
+  border-color: rgba(244, 242, 236, 0.5);
+  background: rgba(18, 16, 14, 0.14);
+  backdrop-filter: blur(2px) saturate(115%);
+  -webkit-backdrop-filter: blur(2px) saturate(115%);
 }
-.cursor.is-media .cursor__label { opacity: 1; color: var(--paper); text-shadow: 0 1px 6px rgba(0,0,0,0.55); }
+.cursor.is-media .cursor__label { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .cursor { display: block; }
   body.cursor-on * { cursor: none !important; }
 }
+@media (prefers-reduced-motion: reduce) { .cursor__dm { animation: none; } }
 
 /* =========================================================================
    NAV
@@ -202,10 +217,12 @@ body:not(.is-loading) .preloader { pointer-events: none; }
   padding-bottom: clamp(12px, 1.5vw, 18px);
 }
 .nav.is-hidden { transform: translateY(-105%); }
-.nav__brand { display: flex; align-items: baseline; gap: 0.6em; }
+.nav__brand { display: flex; align-items: center; gap: 0.6em; }
 .nav__brandMark {
-  font-family: var(--font-display); font-weight: 900; font-size: 1.5rem;
-  letter-spacing: 0.02em; line-height: 1;
+  display: block; width: 1.62rem; height: 1.75rem;
+  background: url("/img/monogram-white.png") center / contain no-repeat;
+  text-indent: -200vw; overflow: hidden; white-space: nowrap;
+  font-size: 1.5rem; line-height: 1;
 }
 .nav__brandFull {
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
@@ -564,6 +581,27 @@ body:not(.is-loading) .preloader { pointer-events: none; }
   }
 }
 
+/* Handwritten note now fills the left column, centered beside the portrait */
+.bigtype__type { display: grid; place-items: center; padding: clamp(30px, 7vw, 64px) clamp(22px, 5vw, 56px); }
+.bigtype__type .letter { width: 100%; max-width: 540px; margin: 0; }
+.bigtype__type .letter__hand { opacity: 0.96; }
+/* Desktop: grow the note as large as the left column allows, with a safe gap
+   to the portrait so it never crowds the picture. */
+@media (min-width: 768px) {
+  .bigtype__type { padding: clamp(24px, 3vw, 52px) 0 clamp(24px, 3vw, 52px) clamp(24px, 3vw, 52px); }
+  .bigtype__type .letter { max-width: 920px; }
+}
+/* Phone: drop the note lower in its block so the signature lands just above
+   the portrait's spotlight (portrait is pulled up to meet it; its surround is
+   transparent, so the overlap reads cleanly). */
+@media (max-width: 767px) {
+  .bigtype__type { padding: clamp(58px, 18vw, 140px) clamp(20px, 6vw, 40px) 0; position: relative; z-index: 1; }
+  .bigtype__type .letter { max-width: 460px; }
+  /* transparent bg so the note shows through the portrait's clear top as it
+     tucks up; the section behind is already black */
+  .bigtype__portrait { margin-top: -15vw; background: transparent; }
+}
+
 /* =========================================================================
    GALLERY — portal strip (home) + photo grid (gallery pages)
    ========================================================================= */
@@ -700,7 +738,7 @@ body:not(.is-loading) .preloader { pointer-events: none; }
    ========================================================================= */
 .about { background: var(--paper); padding: var(--space-xl) var(--gutter); }
 /* Full-bleed the giant type when it sits between the bio and the clapperboard */
-.about > .bigtype { margin: var(--space-xl) calc(-1 * var(--gutter)) 0; }
+.about > .bigtype { margin: var(--space-xl) calc(-1 * var(--gutter)) calc(-1 * var(--space-xl)); }
 .about__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 100px); align-items: stretch; position: relative; }
 /* Portrait stretches to the full height of the (taller) bio column */
 .about__portrait { position: relative; overflow: hidden; background: var(--paper-2); min-height: 100%; }
@@ -1080,8 +1118,8 @@ body:not(.is-loading) .preloader { pointer-events: none; }
   background: rgba(244, 242, 236, 0.86); backdrop-filter: saturate(1.2) blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.credit-nav__brand { display: flex; align-items: baseline; gap: 0.6em; }
-.credit-nav__brand .nav__brandMark { font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; color: var(--ink); }
+.credit-nav__brand { display: flex; align-items: center; gap: 0.6em; }
+.credit-nav__brand .nav__brandMark { width: 1.5rem; height: 1.62rem; background-image: url("/img/monogram-black.png"); }
 .credit-nav__name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .credit-nav__back { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
 .credit-nav__back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform 0.35s var(--ease); }

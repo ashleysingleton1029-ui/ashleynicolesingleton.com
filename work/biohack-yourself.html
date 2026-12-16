@@ -22,10 +22,16 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="../css/styles.css?v=20" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="../css/styles.css?v=30" />
 </head>
 <body class="credit credit--expand">
+  <!-- Custom cursor (small turning diamond) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dm" aria-hidden="true"></span>
+    <span class="cursor__label">View</span>
+  </div>
+
 
   <!-- Top bar -->
   <header class="credit-nav">
@@ -140,5 +146,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script src="../js/credit-expand.js?v=2" defer></script>
+  <script src="../js/cursor.js?v=1" defer></script>
 </body>
 </html>

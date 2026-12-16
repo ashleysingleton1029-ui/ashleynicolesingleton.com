@@ -50,9 +50,9 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=VT323&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Urbanist:wght@400;500;600;700;800&family=VT323&display=swap" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <link rel="stylesheet" href="css/styles.css?v=30" />
 
   <!-- Contact aside — editorial refinement (scoped to homepage) -->
   <style>
@@ -179,7 +179,10 @@
   </div>
 
   <!-- ============ CUSTOM CURSOR ============ -->
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label">Play</span></div>
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dm" aria-hidden="true"></span>
+    <span class="cursor__label">View</span>
+  </div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
@@ -313,18 +316,23 @@
           <a href="work/seventh-gear.html" class="work__title" data-cursor="view">Seventh Gear</a>
           <span class="work__cat">Original Series · Creator</span>
         </li>
-        <li class="work__row" data-img="img/work/global-gaming-league.jpg">
+        <li class="work__row" data-img="img/work/conditioned-to-survive-thumb.jpg">
           <span class="work__idx">02</span>
+          <a href="https://conditionedtosurvive.com" target="_blank" rel="noopener" class="work__title" data-cursor="view">Conditioned to Survive</a>
+          <span class="work__cat">Digital Series · Co-Creator</span>
+        </li>
+        <li class="work__row" data-img="img/work/global-gaming-league.jpg">
+          <span class="work__idx">03</span>
           <a href="work/global-gaming-league.html" class="work__title" data-cursor="view">Global Gaming League</a>
           <span class="work__cat">Live Event · Red Carpet</span>
         </li>
         <li class="work__row" data-img="img/work/waltzing-with-brando-thumb.jpg">
-          <span class="work__idx">03</span>
+          <span class="work__idx">04</span>
           <a href="work/waltzing-with-brando.html" class="work__title" data-cursor="view">Waltzing with Brando</a>
           <span class="work__cat">Premiere · Red Carpet</span>
         </li>
         <li class="work__row" data-img="img/work/raiderettes-calendar-shoot-hero.jpg">
-          <span class="work__idx">04</span>
+          <span class="work__idx">05</span>
           <a href="work/raiderettes-calendar-shoot.html" class="work__title" data-cursor="view">Raiderettes Calendar Shoot</a>
           <span class="work__cat">Branded · Photo Shoot</span>
         </li>
@@ -409,22 +417,14 @@
         </div>
       </div>
 
-      <!-- ============ IMAGE-FILLED GIANT TYPE ============ -->
-      <section class="bigtype" id="bigtype" aria-label="Based in Las Vegas, working worldwide">
+      <!-- ============ NOTE + SPOTLIGHT PORTRAIT ============ -->
+      <section class="bigtype" id="bigtype" aria-label="A note from Ashley Nicole Singleton">
         <div class="bigtype__type">
-          <video class="bigtype__video" id="bigtypeVideo" muted loop playsinline preload="auto" aria-hidden="true">
-            <source src="https://customer-awi3sybvxx4bbl65.cloudflarestream.com/8d00252ec05190c456ff0d99a145d676/downloads/default.mp4" type="video/mp4" />
-          </video>
-          <h2 class="bigtype__text">
-            <span class="bigtype__phrase bigtype__phrase--1">
-              <span class="line">Based&nbsp;in</span>
-              <span class="line">Las&nbsp;Vegas</span>
-            </span>
-            <span class="bigtype__phrase bigtype__phrase--2">
-              <span class="line">Working</span>
-              <span class="line">Worldwide</span>
-            </span>
-          </h2>
+          <div class="letter">
+            <img class="letter__hand" src="img/letter-hand-white.png" width="1934" height="1058"
+                 alt="Handwritten note: To the teams, brands, and storytellers I haven&rsquo;t met yet: The best moments on camera happen when people feel genuinely seen, and that is the standard I bring to every carpet, interview, and stage. I come prepared, I connect fast, and I treat your audience and your brand as if they were my own. If you want someone who makes the pressure look easy and the moment feel real, let&rsquo;s create something worth remembering. With heart," />
+            <img class="letter__sign" src="img/signature-white.png" alt="Ashley Nicole Singleton signature" width="646" height="451" />
+          </div>
         </div>
         <div class="bigtype__portrait">
           <picture>
@@ -436,42 +436,6 @@
           </picture>
         </div>
       </section>
-
-      <!-- Press strip -->
-      <div class="press" id="press">
-        <div class="clapboard" id="clapboard" data-reveal role="button" tabindex="0" aria-label="Clap the slate">
-          <div class="clapboard__board">
-            <div class="clapboard__arm" aria-hidden="true"></div>
-            <div class="clapboard__hinge" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="clapboard__topbar" aria-hidden="true"></div>
-            <div class="slate">
-              <div class="slate__row slate__row--title">
-                <span class="slate__label">Title</span>
-                <span class="slate__fill"><img src="img/note-title.png" width="693" height="120" alt="We should talk" /></span>
-              </div>
-              <div class="slate__row slate__row--split">
-                <span class="slate__cell slate__cell--scene">
-                  <span class="slate__label">Scene</span>
-                  <span class="slate__fill"><img src="img/note-scene.png" width="635" height="126" alt="Coffee first?" /></span>
-                </span>
-                <span class="slate__cell slate__cell--date">
-                  <span class="slate__label">Date</span>
-                  <span class="slate__fill"><img src="img/note-date.png" width="296" height="181" alt="ASAP!" /></span>
-                </span>
-              </div>
-              <div class="slate__memo">
-                <span class="slate__label">Memo</span>
-                <div class="letter">
-                  <img class="letter__hand" src="img/letter-hand-white.png" width="1934" height="1058"
-                       alt="Handwritten note: To the teams, brands, and storytellers I haven&rsquo;t met yet: The best moments on camera happen when people feel genuinely seen, and that is the standard I bring to every carpet, interview, and stage. I come prepared, I connect fast, and I treat your audience and your brand as if they were my own. If you want someone who makes the pressure look easy and the moment feel real, let&rsquo;s create something worth remembering. With heart," />
-                  <img class="letter__sign" src="img/signature-white.png" alt="Ashley Nicole Singleton signature" width="646" height="451" />
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="clapboard__hint" aria-hidden="true">Clap the slate</p>
-        </div>
-      </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
@@ -590,6 +554,6 @@
   <!-- GSAP + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/main.js?v=14"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>
