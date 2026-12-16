@@ -148,56 +148,49 @@ body:not(.is-loading) .preloader { pointer-events: none; }
 }
 
 /* =========================================================================
-   CUSTOM CURSOR — editorial hairline ring (desktop / fine pointer only)
+   CUSTOM CURSOR — small turning diamond (desktop / fine pointer only)
    ========================================================================= */
 .cursor {
   position: fixed; top: 0; left: 0; z-index: var(--z-cursor);
-  width: 30px; height: 30px;
+  width: 14px; height: 14px;
   pointer-events: none; display: none;
   transform: translate(-50%, -50%);
   transition: width 0.5s var(--ease), height 0.5s var(--ease);
 }
-/* delicate hairline ring */
-.cursor__ring {
-  position: absolute; inset: 0; border-radius: 50%;
-  border: 1px solid rgba(198, 161, 91, 0.7);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
-  transition: border-color 0.45s var(--ease), background 0.45s var(--ease),
-    backdrop-filter 0.45s var(--ease), box-shadow 0.45s var(--ease);
+/* a slowly turning gold diamond outline */
+.cursor__dm {
+  position: absolute; inset: 0;
+  border: 1.3px solid var(--gold);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+  transform: rotate(45deg);
+  animation: cursorSpin 10s linear infinite;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease),
+    backdrop-filter 0.4s var(--ease);
 }
-/* refined center point */
-.cursor__dot {
-  position: absolute; top: 50%; left: 50%; width: 5px; height: 5px;
-  margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--gold);
-  box-shadow: 0 0 8px rgba(198, 161, 91, 0.7);
-  transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
-}
+@keyframes cursorSpin { from { transform: rotate(45deg); } to { transform: rotate(405deg); } }
 .cursor__label {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
-  letter-spacing: 0.34em; color: var(--paper); white-space: nowrap;
-  opacity: 0; padding-left: 0.34em; transition: opacity 0.3s var(--ease);
+  letter-spacing: 0.3em; color: var(--paper); white-space: nowrap;
+  opacity: 0; padding-left: 0.3em; transition: opacity 0.3s var(--ease);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
 }
-/* HOVER (links/buttons) — the ring blooms open, the point recedes */
-.cursor.is-hover { width: 58px; height: 58px; }
-.cursor.is-hover .cursor__ring { border-color: rgba(198, 161, 91, 0.9); }
-.cursor.is-hover .cursor__dot { transform: scale(0.35); opacity: 0.5; }
-/* MEDIA (view) — a soft frosted lens with an editorial label */
-.cursor.is-media { width: 108px; height: 108px; }
-.cursor.is-media .cursor__ring {
+/* HOVER (links/buttons) — the gem opens a little */
+.cursor.is-hover { width: 30px; height: 30px; }
+/* MEDIA (view) — opens to a soft frosted frame with a label */
+.cursor.is-media { width: 72px; height: 72px; }
+.cursor.is-media .cursor__dm {
   border-color: rgba(244, 242, 236, 0.5);
   background: rgba(18, 16, 14, 0.14);
-  backdrop-filter: blur(3px) saturate(115%);
-  -webkit-backdrop-filter: blur(3px) saturate(115%);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(2px) saturate(115%);
+  -webkit-backdrop-filter: blur(2px) saturate(115%);
 }
-.cursor.is-media .cursor__dot { transform: scale(0); }
 .cursor.is-media .cursor__label { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .cursor { display: block; }
   body.cursor-on * { cursor: none !important; }
 }
+@media (prefers-reduced-motion: reduce) { .cursor__dm { animation: none; } }
 
 /* =========================================================================
    NAV
@@ -745,7 +738,7 @@ body:not(.is-loading) .preloader { pointer-events: none; }
    ========================================================================= */
 .about { background: var(--paper); padding: var(--space-xl) var(--gutter); }
 /* Full-bleed the giant type when it sits between the bio and the clapperboard */
-.about > .bigtype { margin: var(--space-xl) calc(-1 * var(--gutter)) 0; }
+.about > .bigtype { margin: var(--space-xl) calc(-1 * var(--gutter)) calc(-1 * var(--space-xl)); }
 .about__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 100px); align-items: stretch; position: relative; }
 /* Portrait stretches to the full height of the (taller) bio column */
 .about__portrait { position: relative; overflow: hidden; background: var(--paper-2); min-height: 100%; }
