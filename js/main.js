@@ -286,9 +286,13 @@
     rows.forEach(row => {
       row.addEventListener("mouseenter", () => {
         const src = row.getAttribute("data-img");
-        if (src) img.style.backgroundImage = `url('${src}')`;
-        img.classList.add("is-visible");
-        if (!raf) follow();
+        if (src) {
+          img.style.backgroundImage = `url('${src}')`;
+          img.classList.add("is-visible");
+          if (!raf) follow();
+        } else {
+          img.classList.remove("is-visible");
+        }
       });
       row.addEventListener("mouseleave", () => {
         img.classList.remove("is-visible");
